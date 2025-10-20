@@ -1,0 +1,340 @@
+/* TABEL EKSTRAKSI */
+#ClassificationTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#ClassificationTable th,
+#ClassificationTable td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: top;
+}
+
+#ClassificationTable th {
+    background-color: var(--blue);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+#ClassificationTable tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+#ClassificationTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+#ClassificationTable td:first-child,
+#ClassificationTable th:first-child {
+    text-align: center;
+    width: 50px;
+}
+
+.head-download {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.btn-download-classification {
+    background: var(--blue-dark);
+    /* Ganti dengan warna yang lebih gelap */
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 6px 12px;
+
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    outline: none;
+    /* Menghapus outline saat fokus */
+    cursor: pointer;
+    /* Mengubah kursor saat hover */
+}
+
+.btn-download-classification:hover {
+    background: var(--blue);
+    color: var(--light);
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    /* Menambahkan bayangan */
+}
+
+.btn-download-classification:focus {
+    outline: none;
+}
+
+.tree-image {
+    width: 100%;
+    /* Hapus height tetap kalau ada */
+}
+
+.tree-image img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    display: block;
+    border-radius: 10px;
+    object-fit: contain;
+    /* Ganti dari 'cover' ke 'contain' jika ingin gambar tidak terpotong */
+}
+
+.tree-notes {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.tree-notes-2 {
+    font-size: 18px;
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.tree-notes-2 li {
+    text-align: justify;
+}
+
+.variable-explain {
+    margin-top: 20px;
+}
+
+.variable-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.variable-table th,
+.variable-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+.variable-table th {
+    background-color: var(--blue);
+    color: white;
+}
+
+.table-container {
+    font-size: 14px;
+    max-height: 300px;
+    /* atur tinggi maksimal */
+    overflow-y: auto;
+}
+
+
+#decision-container {
+    background: white;
+    /* padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); */
+    /* max-width: 1000px; */
+    overflow-x: auto;
+}
+
+h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.flow {
+    display: flex;
+    align-items: flex-start;
+    /* biar kalau tinggi node beda, tidak tabrakan */
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.node {
+    display: inline-block;
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+    width: fit-content;
+    /* mengikuti isi */
+    max-width: none;
+    /* jangan dibatasi */
+    white-space: nowrap;
+    /* biar tetap satu baris (kalo mau wrap bisa diganti normal) */
+}
+
+.node h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+select {
+    width: 100%;
+    /* isi penuh kotak node */
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    white-space: normal;
+    /* biar opsi wrap kalau panjang */
+    display: block;
+    margin-top: 10px;
+    width: fit-content;
+    /* dropdown mengikuti isi */
+    min-width: 100%;
+    /* tapi minimal selebar box parent */
+}
+
+select option {
+    white-space: normal;
+    /* biar opsi panjang bisa multiline */
+    padding: 5px;
+}
+
+.arrow {
+    font-size: 20px;
+    color: #666;
+    align-self: center;
+    /* panah tetap di tengah */
+}
+
+#result {
+    margin-top: 5px;
+    /* font-weight: bold; */
+    font-size: 18px;
+    color: #1a73e8;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eef3ff;
+    text-align: justify;
+}
+
+.interpretation {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.summary {
+    margin-top: 20px;
+    font-size: 16px;
+    text-align: justify;
+}
+
+.list-summary {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.icon-summary img {
+    width: 45px;
+    /* biar nggak lebih besar dari parent */
+    height: auto;
+    /* supaya proporsional */
+    display: block;
+}
+
+/* Container form */
+#predictForm {
+    /* max-width: 500px; */
+    /* margin: 20px auto; */
+    padding: 20px 25px;
+    /* background: #ffffff; */
+    /* border-radius: 12px; */
+    /* box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); */
+    /* font-family: Arial, sans-serif; */
+}
+
+/* Label styling */
+#predictForm label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Dropdown styling */
+#predictForm select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 18px;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+#predictForm select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+}
+
+/* Button styling */
+#predictForm button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    background: var(--blue);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#predictForm button:hover {
+    background: #2563eb;
+}
+
+/* Loading & Result */
+#loading {
+    /* text-align: center; */
+    margin-top: 15px;
+    font-size: 15px;
+    color: #2563eb;
+    display: none;
+}
+
+#resultPredict {
+    margin-top: 15px;
+    font-size: 16px;
+    margin-left: 25px;
+    margin-right: 25px;
+    font-weight: bold;
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+    /* awalnya disembunyikan */
+}
+
+/* Jika ada korban jiwa */
+.result-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Jika tidak ada korban jiwa */
+.result-safe {
+    background-color: #dbeafe;
+    /* biru */
+    color: #1e3a8a;
+}
+
+#resultPredict.result-danger {
+    color: #991b1b !important;
+}
+
+#resultPredict.result-safe {
+    color: #1e3a8a !important;
+}
